@@ -42,6 +42,8 @@ A starting situation that generates work, then merges onto the main flow.
 
 - **Something's broken** → **`/diagnose`**. For the hard ones: the bug that resists a first glance, the intermittent flake, the regression that crept in between two known-good states. It refuses to theorise until it has a **tight feedback loop** (one command that already goes red on *this* bug), then fixes with a regression test. Its post-mortem hands off to **`/refactor`** when the real finding is that there's no good seam to lock the bug down.
 
+- **The same mistake again** → **`/guard`**. A correction repeated twice, or a rule that lives only in an instruction file and keeps being broken. It blocks the mistake **class** at the highest rung (structure, type, lint, test) and proves the check goes red on the real past mistake. `/retro`, `/code-check` and `/diagnose` hand their repeat findings here.
+
 - **A huge, foggy effort: a greenfield project or a huge feature build, too big for one session** → **`/explore`**, the most cognitively demanding flow here. When the way from here to the destination isn't visible yet, it charts a **shared map** of **decision tickets** on the issue tracker and resolves them one at a time, producing **decisions, not deliverables**, until the fog is pushed back and the way is clear. Where **`/clarify`** sharpens an idea you can hold in one session, wayfinder is for the idea you can't, and it's slower and denser, so save it for exactly that, never a well-scoped feature.
 
   When the map clears, merge onto the main flow at **`/design`** to assemble the linked decisions into a reviewable design. Reuse an existing approved package when it already covers the work. Create tickets only when the size and dependencies benefit from them.
@@ -51,6 +53,7 @@ A starting situation that generates work, then merges onto the main flow.
 Not feature work, just upkeep.
 
 - **`/refactor`** runs whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/clarify`. It's the survey that finds the candidates; **`/modules`** (below) is the bench you design the chosen one on.
+- **`/proof`** gives the project a durable verification kit: commands that launch, drive and capture evidence from the real app, and a feature map of the core features. Reach for it when agents keep rediscovering how to run the app, or when "done" keeps arriving without evidence. Implementation, diagnosis and review reuse it afterwards.
 
 ## Vocabulary underneath
 

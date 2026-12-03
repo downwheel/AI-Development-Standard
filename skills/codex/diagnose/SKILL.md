@@ -23,6 +23,7 @@ Spend disproportionate effort here. **Be aggressive. Be creative. Refuse to give
 
 ### Ways to construct one, in roughly this order
 
+0. **The project's verification kit.** If `proof` set up commands and a feature map, start from the touched feature's `check` command and its Expected entry; tighten it into a loop for this bug.
 1. **Failing test** at whatever seam reaches the bug: unit, integration, e2e.
 2. **Curl / HTTP script** against a running dev server.
 3. **CLI invocation** with a fixture input, diffing stdout against a known-good snapshot.
@@ -136,3 +137,4 @@ Required before declaring done:
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
 - [ ] The hypothesis that turned out correct is stated in the commit / PR message, so the next debugger learns
+- [ ] If this bug belongs to a class that has happened before, it is reported as a `guard` candidate, so the class gets blocked rather than fixed again

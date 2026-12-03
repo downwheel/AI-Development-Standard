@@ -1,0 +1,5 @@
+interface:
+  display_name: "guard"
+  short_description: "같은 실수를 구조·타입·lint·테스트로 차단하고 과거 실수로 검사를 증명합니다."
+policy:
+  allow_implicit_invocation: true

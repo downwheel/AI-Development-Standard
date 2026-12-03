@@ -39,6 +39,8 @@ For new features/material changes, report a missing design approval as a process
 
 Anything in the repo that documents how code should be written, such as `CODING_STANDARDS.md` or `CONTRIBUTING.md`.
 
+The Standards axis also always checks for **weakened guardrails** as listed in [enforcement.md](../guard/references/enforcement.md) (baseline growth, unexplained suppressions, rules disabled or downgraded, tests deleted or loosened, hooks or CI checks removed). These are hard findings unless the change records an exception with reason, expiry and approver. A rule silenced by a suppression comment or config change in the diff is not "enforced by tooling": review the suppressed code as if the rule were absent. When a finding repeats a mistake an instruction already forbids, or a documented rule has no enforcement, label it a `guard` candidate.
+
 On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
 
 - **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.
@@ -58,6 +60,7 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Message Chains**: long `a.b().c().d()` navigation the caller shouldn't depend on. → hide the walk behind one method on the first object.
 - **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
 - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
+- **Excusing Comment**: a comment that justifies a workaround, or states a constraint ("do not remove", "call X first") that a type, test or lint rule could enforce. → fix the root cause or encode the constraint, then drop the comment.
 
 ### 4. Spawn both sub-agents in parallel
 
@@ -65,19 +68,20 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 - The full diff command and commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- The weakened-guardrail list from enforcement.md, pasted in full.
+- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); (b) every weakened guardrail, as a hard finding unless a recorded exception covers it; and (c) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
 
 **Spec sub-agent prompt** should include:
 
 - The diff command and commit list.
-- The design/request, its user decision when applicable, linked visual target and actual functional/browser evidence. Distinguish planned checks from executed ones.
+- The design/request, its user decision when applicable, linked visual target and actual functional/browser evidence. Distinguish planned checks from executed ones. Include the project's feature-map entries (Expected / Must fail) for the touched features when the project has a [`proof`](../proof/references/evidence.md) kit (its Verification entry in the project instruction file names the commands and map). A completion claim without the command and its output counts as unverified; when no evidence was supplied, run the cheapest relevant check yourself once before dispatching the passes, from a task-owned process, and pass its result to the Spec pass.
 - The brief: "Report missing/partial requirements, scope creep and incorrect behavior against the supplied design/request. For UI, compare the actual rendered evidence with the reviewed visual target and identify missing checks as unverified rather than passed. Cite the source of each finding. Under 400 words."
 
 If no usable requirements source exists, report Spec as unverified; the absence of a standalone spec file alone does not prevent reviewing a clear small-fix request.
 
 ### 5. Aggregate
 
-Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
+Open with one line naming the reviewed scope (base, diff commands, spec source). Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 

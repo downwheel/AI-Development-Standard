@@ -99,6 +99,20 @@ The block:
 
 Include the `### Triage labels` sub-block, and write `docs/agents/triage-labels.md`, only when `triage` is installed and Section B ran. When it isn't, both are omitted.
 
+Two optional sub-blocks point at project Harness that `guard` and `proof` maintain. Add each only when exploration found the artifact or the user asks for it; keep the existing entry when one is already present:
+
+```markdown
+### Guardrails
+
+Check command: `<the command CI runs>`. Rule ↔ enforcement table: [below | path].
+
+### Verification
+
+Kit commands: `<up>`, `<doctor>`, `<seed>`, `<check <feature>>`, `<evidence <feature>>`, `<down>` (actual names). Feature map: `<path>`.
+```
+
+The rule ↔ enforcement table format is in [enforcement.md](../guard/references/enforcement.md); the kit contract and feature-map format are in [evidence.md](../proof/references/evidence.md).
+
 Then write the docs files using the seed templates in this skill folder as a starting point:
 
 - [issue-tracker-github.md](./issue-tracker-github.md): GitHub issue tracker

@@ -79,8 +79,8 @@ def load_package(root=ROOT):
         raise ValueError('Unsupported distribution manifest')
     if not re.fullmatch(r'\d+\.\d+\.\d+', data.get('version', '')):
         raise ValueError('A package version is required')
-    if len(names) != 28 or len(set(names)) != 28 or 'ppt-create' not in names or any(not valid_name(n) for n in names):
-        raise ValueError('Expected the reviewed 28-skill selection including ppt-create')
+    if len(names) != 30 or len(set(names)) != 30 or 'ppt-create' not in names or any(not valid_name(n) for n in names):
+        raise ValueError('Expected the reviewed 30-skill selection including ppt-create')
     # Keep valid_name Unicode-aware for ownership checks of older installations.
     # New published commands must be portable across both host parsers.
     if any(not re.fullmatch(r'[a-z][a-z0-9]*(?:-[a-z0-9]+)*', name) for name in names):
@@ -115,8 +115,8 @@ def load_package(root=ROOT):
         notice = root / ('docs/COMPANY-TEMPLATE-NOTICE.md' if name == 'ppt-create' else 'LICENSE')
         if (folder / 'LICENSE').read_bytes() != notice.read_bytes():
             raise ValueError('License notice missing or changed: ' + name)
-    if implicit != 12:
-        raise ValueError('Expected 12 implicit and 16 explicit skills')
+    if implicit != 13:
+        raise ValueError('Expected 13 implicit and 17 explicit skills')
     claude_files={p:h for p,h in actual.items() if p.startswith('skills/claude/')}
     if claude_files!=declared_files(data['claude_files']):
         raise ValueError('Claude skill manifest mismatch')

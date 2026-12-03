@@ -1,0 +1,5 @@
+interface:
+  display_name: "proof"
+  short_description: "앱 기동·조작·증거 명령과 핵심 기능 지도로 프로젝트 검증 장치를 만듭니다."
+policy:
+  allow_implicit_invocation: false

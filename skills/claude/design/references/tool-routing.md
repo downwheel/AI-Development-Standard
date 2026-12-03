@@ -76,6 +76,8 @@ Distinguish the URL used to study the existing product from the target used to v
 
 ## Actual UI verification
 
+When the project has a `proof` verification kit, run its commands first; they are cheaper than rediscovering the app through repeated browser-MCP calls. Use browser tools for exploration, one-off inspection and checks the kit does not cover yet, and add a recurring check to the kit through `proof`.
+
 Use an available browser tool according to its own Skill/instructions on the selected target. Check the approved views, relevant normal/error/empty states, keyboard interaction and critical real-browser behavior. Capture relevant screenshots in Workspace results and compare them with the approved design and existing product baseline. Fix in-scope mismatches; report unrelated pre-existing ones separately.
 
 Cover the affected viewports, roles, tenants and themes rather than every possible combination. Shared layout/style changes warrant representative adjacent-screen checks; an isolated screen change does not automatically require full-product regression. Configure the target once in reusable tests or accept it as input instead of scattering a fixed sample URL throughout them. Retain the actual target and results with the verification evidence.

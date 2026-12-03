@@ -1,6 +1,6 @@
 # 팀 개발 표준 시작하기
 
-이 파일을 Codex에 읽히면 AI가 현재 사용자의 환경을 확인하고 팀 개발 스킬을 설치·검증한다. 이 안내의 배포 대상은 Codex이며, 영문 이름·한국어 설명의 27개 스킬과 공통 하네스를 설치한다. 별도 하네스 서버나 승인 원장을 설치하지 않는다.
+이 파일을 Codex에 읽히면 AI가 현재 사용자의 환경을 확인하고 팀 개발 스킬을 설치·검증한다. 이 안내의 배포 대상은 Codex이며, 영문 이름·한국어 설명의 30개 스킬과 공통 하네스를 설치한다. 별도 하네스 서버나 승인 원장을 설치하지 않는다.
 
 ## 팀원이 시작하는 방법
 
@@ -61,7 +61,7 @@ python -B -X utf8 scripts/install_codex.py --apply
 
 설치기는 다음을 처리한다.
 
-- `<codex-home>/skills`에 27개 스킬 배치
+- `<codex-home>/skills`에 30개 스킬 배치
 - `<codex-home>/AGENTS.md`의 팀 관리 블록만 병합
 - `<codex-home>/team-skills.json`에 배포 원본과 개인 Workspace 연결
 - `<codex-home>/team-skills-receipt.json`에 실제 설치 파일과 버전 기록
@@ -80,7 +80,7 @@ python -B -X utf8 scripts/install_codex.py
 ```
 
 - 첫 검사는 설치 파일·관리 블록·receipt·버전·Workspace 일치를 확인한다.
-- 두 번째 검사는 실제 Codex 실행 파일의 `skills/list`로 27개 스킬의 활성 인식을 확인한다. 모델 대화와 제품 개발을 시작하지 않는다. Codex 자체 cache는 초기화될 수 있다.
+- 두 번째 검사는 실제 Codex 실행 파일의 `skills/list`로 30개 스킬의 활성 인식을 확인한다. 모델 대화와 제품 개발을 시작하지 않는다. Codex 자체 cache는 초기화될 수 있다.
 - 마지막 계획의 `changed_files`, `retired_skills`, `retired_files`가 0이고 `receipt_changed`가 false인지 확인한다. 비표준 프로필이면 같은 경로 인자를 유지한다.
 
 Codex가 PATH에 없으면 `--codex-bin "<Codex 실행 파일 절대경로>"`를 사용한다. CLI 접근이 불가능한 앱 환경에서는 새 대화의 실제 스킬 선택 목록에서 확인하고 검사 방식과 한계를 구분한다. 현재 대화에 오래된 목록이 남으면 새 대화에서 확인하고 필요할 때 앱을 다시 시작한다. 파일 검사 성공을 실제 인식·외부 연결 성공으로 확대하지 않는다.
@@ -112,6 +112,6 @@ $hi 이 프로젝트의 기존 구조를 확인하고 요청한 기능의 요구
 
 최초 전역 설치에서 모든 제품을 등록하거나 업무 DB를 조회하지 않는다. 제품별 설정이 필요할 때 해당 프로젝트에서 `$setup`을 사용한다. 새 AI 테스트는 Workspace의 `tests`, 명세와 중간 산출물은 `artifacts`, 검사 결과와 cache는 `results`에 보관한다. 기존 제품 테스트와 문서를 자동으로 이동하지 않는다.
 
-설치 결과는 버전·실제 경로·27개 스킬 파일 검사·Codex 인식·기존 설정 보존·미완료 항목으로 간단히 보고한다. 파일 보고서가 필요하면 외부 Workspace에 저장한다. 외부 도구는 회사 정책과 사용자 계정에 맞게 인증하고 검증한다. Claude Code는 START-HERE-CLAUDE.md를 별도로 실행하며 한 호스트 설치가 다른 호스트까지 변경하지 않는다. commit/push는 별도 요청 범위다.
+설치 결과는 버전·실제 경로·30개 스킬 파일 검사·Codex 인식·기존 설정 보존·미완료 항목으로 간단히 보고한다. 파일 보고서가 필요하면 외부 Workspace에 저장한다. 외부 도구는 회사 정책과 사용자 계정에 맞게 인증하고 검증한다. Claude Code는 START-HERE-CLAUDE.md를 별도로 실행하며 한 호스트 설치가 다른 호스트까지 변경하지 않는다. commit/push는 별도 요청 범위다.
 
 배포 원본의 유지보수와 ZIP 생성은 [배포 유지보수](docs/MAINTENANCE.md)를 따른다.

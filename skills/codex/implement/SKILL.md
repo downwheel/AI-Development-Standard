@@ -9,6 +9,8 @@ Implement the authorized scope. For UI work or unresolved version-dependent APIs
 
 Use $tdd where possible, at pre-agreed seams.
 
+When the project has a verification kit from `proof`, use its commands and the touched features' Expected / Must fail entries as the done check. Report completion with the evidence block in [evidence.md](../proof/references/evidence.md), including what was not verified. If the same mistake class surfaces again during the work, note it as a `guard` candidate rather than adding another instruction line.
+
 Run relevant existing tests and checks at useful milestones. Run the applicable suite once at the end; broaden testing when changes, failures or unresolved risks warrant it. For UI, confirm the selected target runs this change, exercise the actual browser and compare with the approved design and existing patterns. Report the actual environment, functional/visual coverage and meaningful tool contribution or substitution; keep the design's current status accurate.
 
 Once done, use $code-check to review the work.
